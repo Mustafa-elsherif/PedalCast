@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv/
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db*
+__pycache__/
+*.pyc
+*.zip
+node_modules/
+.DS_Store
+
+*.pyz
+*.pyz.sha256
