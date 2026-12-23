@@ -1,0 +1,24 @@
+name: Request a pilot
+description: Request a quote for a custom PedalCast integration.
+title: "[Pilot] PedalCast integration inquiry"
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Do not attach files or share personal details. A quote requires a separate discussion.
+  - type: dropdown
+    id: goal
+    attributes:
+      label: Which service interests you?
+      options:
+        - Evaluation and feasibility
+        - Integration and customization
+        - Training and handover
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Public inquiry
+      options:
+        - label: Please suggest a private channel to scope the project.
+          required: true

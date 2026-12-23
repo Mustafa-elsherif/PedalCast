@@ -1,11 +1,37 @@
 # PedalCast
 
-Day-ahead bicycle rental forecasting for service planning. Reproduce the four-way comparison with Python 3.12.
+[Explore 92 days](https://mustafa-elsherif.github.io/PedalCast/) · [Request a paid pilot](SERVICES.md) · [Security](SECURITY.md)
+
+Forecast citywide bicycle rentals by hour. Change the service threshold and inspect missed peaks on a historical replay of Washington, DC. The interface uses precomputed forecasts and keeps all scenario settings in the browser.
+
+## How much did the model help?
+
+| Model | MAE ↓ | RMSE ↓ | WAPE ↓ |
+| --- | ---: | ---: | ---: |
+| Previous week | 72.05 | 119.63 | 32.87% |
+| Ridge | 52.89 | 89.95 | 24.13% |
+| Extra Trees | **52.30** | **86.36** | **23.86%** |
+| Histogram gradient boosting | 54.07 | 90.30 | 24.67% |
+
+Extra Trees reduced MAE by 27.4% over the weekly baseline on 2,168 observed test hours. Its advantage over Ridge is small. The nominal 90% interval covered 87.36% overall and only 75.56% at 08:00. Morning peaks deserve additional review.
+
+## Evaluation design
+
+- The 17,379 source hours have 165 missing grid entries. Reindex before generating lags, exclude absent targets and impute predictors using training medians. The weekly baseline uses that fallback when its lag is unavailable.
+- At midnight, calendar fields and lagged rentals through the previous day are available. Observed future weather, membership counts and future demand never enter the features. Tests modify a complete target day and check that its inputs stay unchanged.
+- Compare each method in expanding-window backtests for May, June and July 2012. Choose the smallest mean validation MAE, then freeze the estimator trained on 13,129 hours before August. Lag features advance each day.
+- Reserve August and September for hour-specific absolute residual quantiles. Replay October through December. Temporal dependence and changing demand prevent a guaranteed coverage rate.
+
+Citywide counts cannot establish unmet need or neighborhood equity. This historical benchmark does not measure effects on riders. A deployment would need current local records and station-level validation.
+
+## Reproduce with Python 3.12 and Node.js 24
 
 ```sh
 python -m pip install -r requirements.txt
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python forecast.py
 python -m unittest discover -s tests
+node --test
+python -m http.server 8080 --directory web --bind 127.0.0.1
 ```
 
 [Metrics](web/metrics.json) · [Historical replay](web/replay.csv)

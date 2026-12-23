@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PedalCast · Demand replay</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:auto;background:#f3f5ef;color:#193832;max-width:1230px;padding:0 4%}header,footer,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header,footer{padding:22px 0;border-bottom:1px solid #c6d2ca}header b{font-size:23px;letter-spacing:-1px}a{color:#185747;font-weight:600;text-underline-offset:4px}nav a:last-child{background:#193832;color:white;padding:10px 16px;border-radius:24px;text-decoration:none}h1{font:500 clamp(35px,5vw,65px)/1.1 Georgia;letter-spacing:-2px;margin:34px 0 12px}p,small{color:#50665e}h2{font-size:19px;margin:0 0 14px}main{display:grid;grid-template-columns:270px 1fr;gap:18px}aside,article,section{background:#fff;border:1px solid #d7dfda;border-radius:18px;padding:21px;min-width:0}label{font-size:14px;font-weight:600;display:block;margin:18px 0 6px}select,input{width:100%;accent-color:#166b50}select{padding:11px;background:white;color:inherit;font:inherit;border:1px solid #bbcbc1;border-radius:9px}output{float:right}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;background:#123f36;color:#fff;padding:21px 24px;border-radius:17px;margin:23px 0 17px}#stats b{display:block;font:32px Georgia;color:#c6f796}#stats span{font-size:14px}.legend{font-size:14px;justify-content:start;gap:15px}.legend b{color:#087758}.legend strong{color:#644acf}.legend i{color:#ab470f;font-style:normal}svg{width:100%;display:block;min-width:530px}.scroll{overflow:auto}section{margin-top:16px}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:11px 9px;border-bottom:1px solid #e1ebe5}#focus{background:#f0f5ed;padding:12px;border-radius:8px}footer{font-size:14px}small{font-size:14px}summary{cursor:pointer;font-weight:600}@media(max-width:780px){main{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr}nav{font-size:14px}header b{font-size:21px}article,section,aside{padding:15px}label{margin-top:10px}}
+</style></head><body>
+<header><b>◉ PedalCast</b><nav><a href="https://github.com/Mustafa-elsherif/PedalCast">Source</a><a href="https://github.com/Mustafa-elsherif/PedalCast/blob/main/SERVICES.md">Request a pilot</a></nav></header>
+<h1>Plan for the busiest hour.</h1>
+<p>Washington, DC · Historical bike rentals · October to December 2012</p>
+<div id="stats" aria-live="polite"></div>
+<main><aside><h2>Replay settings</h2>
+<label for="day">Service date</label><select id="day"></select>
+<label for="model">Forecast method</label><select id="model"><option value="forecast">Extra Trees</option><option value="baseline">Previous week</option></select>
+<label for="cap">Trips per hour <output id="value">450</output></label><input id="cap" type="range" min="50" max="1000" step="25" value="450">
+<p>Adjust the service threshold to see which busy hours the forecast would have missed.</p>
+<a href="replay.csv" download>Download hourly CSV</a></aside>
+<article><h2>Rentals per hour</h2><div class="legend"><b>● Forecast</b><strong>● Observed</strong><i>– Threshold</i><span id="band">Shaded interval</span></div>
+<div class="scroll"><svg id="chart" viewBox="0 0 760 304" role="img" aria-label="Hourly citywide rental forecasts compared with recorded counts"></svg></div>
+<label for="hour">Inspect hour</label><input id="hour" type="range" min="0" max="23" value="17">
+<div id="focus" role="status"></div></article></main>
+<section><h2>What the forecast missed</h2><p id="note"></p>
+<details><summary>Compare models on all 2,168 observed test hours</summary><div class="scroll"><table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>WAPE</th></tr></thead><tbody></tbody></table></div></details>
+<p>The threshold represents trips per hour across the city. These records cannot tell us how many riders could not find a bike or which stations lacked bikes.</p></section>
+<footer>Mustafa ElSherif<a href="https://doi.org/10.24432/C5W894">Data · UCI Bike Sharing · CC BY 4.0</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
