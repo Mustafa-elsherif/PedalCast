@@ -1,8 +1,10 @@
 # PedalCast
 
-[Explore 92 days](https://mustafa-elsherif.github.io/PedalCast/) · [Request a paid pilot](SERVICES.md) · [Security](SECURITY.md)
+[Open demo](https://mustafa-elsherif.github.io/PedalCast/) · [Paid integration](SERVICES.md) · [Releases](https://github.com/Mustafa-elsherif/PedalCast/releases) · [Tests](https://github.com/Mustafa-elsherif/PedalCast/actions)
 
 Forecast citywide bicycle rentals by hour. Change the service threshold and inspect missed peaks on a historical replay of Washington, DC. The interface uses precomputed forecasts and keeps all scenario settings in the browser.
+
+![Day-ahead forecast error](docs/results.svg)
 
 ## How much did the model help?
 
@@ -37,3 +39,7 @@ python -m http.server 8080 --directory web --bind 127.0.0.1
 [Metrics](web/metrics.json) · [Historical replay](web/replay.csv)
 
 Derived data from H. Fanaee-T, [Bike Sharing](https://doi.org/10.24432/C5W894), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The replay pairs observed hourly rentals with predictions. Code by Mustafa ElSherif under MIT.
+
+## Browser checks
+
+CI runs the main interaction at 390 × 844 and 1366 × 900 before deployment. To reproduce locally, install Playwright 1.56.0 and Google Chrome, then run `python tests/browser_smoke.py`. Set `CHROME_BIN` if Chrome is outside your PATH.
