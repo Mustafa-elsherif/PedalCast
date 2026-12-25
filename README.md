@@ -6,7 +6,13 @@ Forecast citywide bicycle rentals by hour. Change the service threshold and insp
 
 ![Day-ahead forecast error](docs/results.svg)
 
+## How it works
+
+![How it works. Hourly rentals: Washington, DC, with calendar and weather. Rolling validation: Always learn from the past, test on what follows. Extra Trees: Compared with last week, Ridge and boosting. Range: Nominal 90%, which held 87.36% of hours. Threshold: Peaks above capacity, and those that were missed.](docs/diagrams/how-it-works.webp)
+
 ## How much did the model help?
+
+![Error against repeating last week. Mean absolute error in rentals per hour. Shorter is better.](docs/diagrams/results.webp)
 
 | Model | MAE ↓ | RMSE ↓ | WAPE ↓ |
 | --- | ---: | ---: | ---: |
